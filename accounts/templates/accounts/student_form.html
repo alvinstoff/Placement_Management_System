@@ -1,0 +1,3 @@
+{% extends "base.html" %}
+{% block title %}Edit student{% endblock %}
+{% block content %}<form method="post" enctype="multipart/form-data" class="stack wide" style="max-width:860px">{% csrf_token %}<h1>Edit {{ student.user }}</h1>{% include "includes/fields.html" %}<h2>Course</h2>{% include "includes/fields.html" with form=study %}<div class="row"><button>Save changes</button><a class="btn quiet" href="{% url 'student_detail' student.pk %}">Go back</a></div></form>{% endblock %}

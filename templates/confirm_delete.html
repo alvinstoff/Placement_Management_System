@@ -1,0 +1,3 @@
+{% extends "base.html" %}
+{% block title %}Delete{% endblock %}
+{% block content %}<form method="post" class="stack" style="max-width:640px">{% csrf_token %}<h1>Delete {{ thing }}?</h1><p>{{ warning }} This cannot be undone.</p><div class="row"><button class="warn">Yes, delete</button><a class="btn quiet" href="{% url back %}">Keep it</a></div></form>{% endblock %}

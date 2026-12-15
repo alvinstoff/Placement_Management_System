@@ -1,0 +1,31 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Prepare project",
+      "detail": "Creates the virtual environment, installs packages and sets up the database",
+      "type": "process",
+      "command": "python3",
+      "args": ["scripts/prepare.py"],
+      "windows": { "command": "python" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Run tests",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "args": ["manage.py", "test"],
+      "windows": { "command": "${workspaceFolder}/.venv/Scripts/python.exe" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Start again with fresh sample data",
+      "detail": "Deletes every record and upload first",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "args": ["manage.py", "seed_demo", "--reset"],
+      "windows": { "command": "${workspaceFolder}/.venv/Scripts/python.exe" },
+      "problemMatcher": []
+    }
+  ]
+}

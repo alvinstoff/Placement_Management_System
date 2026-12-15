@@ -1,0 +1,17 @@
+{% load static %}<!doctype html>
+<html lang="en"{% if theme %} data-theme="{{ theme }}"{% endif %}>
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}Welcome{% endblock %} | Placement Management System</title>
+<link rel="icon" href="{% static 'favicon.svg' %}">
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body data-stamp="{{ stamp }}" data-stamp-url="{% url 'stamp' %}" data-login="{% url 'login' %}" data-seconds="{{ session_seconds }}">
+<a class="skip" href="#content">Skip to content</a>
+{% include "includes/header.html" %}
+<main id="content"{% block main_class %}{% endblock %}>{% block main %}<div class="page"><div class="in">{% block content %}{% endblock %}</div></div>{% endblock %}</main>
+<footer><div class="in row apart"><span>Placement Management System. Sample companies and students are invented.</span><span>Pages opened this session: {{ visit_count }}</span></div></footer>
+<div class="toasts" role="status">{% for m in messages %}<div class="toast {{ m.tags }}"><span>{{ m }}</span><button type="button" class="link" data-close>Close</button></div>{% endfor %}</div>
+{% if show_cookie_note %}<aside class="cookie" aria-label="Cookies"><p>Cookies keep you signed in and remember your colours. None are used for ads.</p><button type="button" class="slim" data-cookie-ok>Got it</button></aside>{% endif %}
+<script src="{% static 'js/main.js' %}"></script>
+</body></html>

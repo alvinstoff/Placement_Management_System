@@ -1,0 +1,3 @@
+{% extends "base.html" %}
+{% block title %}Access denied{% endblock %}
+{% block content %}<div class="stack" style="max-width:640px"><h1>You cannot open this page</h1><p>{{ reason|default:"Your account does not have permission." }}</p><p class="soft">Access denied (error 403).{% if user.is_authenticated %} You are signed in as {{ user }}, {{ user.get_role_display }}.{% endif %}</p><div class="row"><a class="btn" href="{% if user.is_authenticated %}{% url 'dashboard' %}{% else %}{% url 'home' %}{% endif %}">Go to {% if user.is_authenticated %}my dashboard{% else %}the home page{% endif %}</a></div></div>{% endblock %}

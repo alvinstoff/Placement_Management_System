@@ -1,0 +1,13 @@
+# Private: never push these
+.env
+.secret_key
+DEMO_CREDENTIALS.txt
+db.sqlite3
+db.sqlite3-journal
+uploads/
+
+# Rebuilt on every computer
+.venv/
+__pycache__/
+*.py[cod]
+staticfiles/

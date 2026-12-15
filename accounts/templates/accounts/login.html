@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Sign in{% endblock %}
+{% block main_class %} style="display:flex"{% endblock %}
+{% block main %}<div class="gate"><div class="board"><h1>One board, two logins</h1><div class="slip"><h3>Students</h3><p>Find drives you qualify for, apply with your resume and follow each result.</p></div><div class="slip"><h3>Faculty</h3><p>Post drives, check documents and move applicants through each round.</p></div></div>
+<form method="post">{% csrf_token %}<h2>Sign in</h2><input type="hidden" name="next" value="{{ next }}">
+<fieldset class="tabs" aria-label="Account type"><label><input type="radio" name="role" value="student"{% if role != 'faculty' %} checked{% endif %}><span>Student</span></label><label><input type="radio" name="role" value="faculty"{% if role == 'faculty' %} checked{% endif %}><span>Faculty (Admin)</span></label></fieldset>
+{% if error %}<p class="err" role="alert">{{ error }}</p>{% elif next %}<p class="soft">Sign in to open that page.</p>{% endif %}
+<div class="f"><label for="username">Username</label><input id="username" name="username" value="{{ username }}" autocomplete="username" autocapitalize="none" required></div>
+<div class="f"><label for="password">Password</label><input id="password" name="password" type="password" autocomplete="current-password" required></div>
+<label class="check" style="font-weight:500"><input type="checkbox" name="remember"> Keep me signed in for 7 days</label>
+<button>Sign in</button><p>New student? <a href="{% url 'register' %}">Register here</a>. Faculty accounts are made by the placement office.</p></form></div>{% endblock %}

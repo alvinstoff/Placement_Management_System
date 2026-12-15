@@ -1,0 +1,6 @@
+{% load placement_tags %}{% if form.non_field_errors %}<div class="err" role="alert">{{ form.non_field_errors }}</div>{% endif %}
+<div class="fields">{% for f in form %}{% with w=f|widget %}
+{% if w == "CheckboxInput" %}<div class="f full"><label class="check">{{ f }} {{ f.label }}</label>{% if f.help_text %}<span class="help">{{ f.help_text }}</span>{% endif %}
+{% elif w == "CheckboxSelectMultiple" %}<fieldset class="f full checks"><legend><b>{{ f.label }}</b></legend>{{ f }}
+{% else %}<div class="f{% if w == 'Textarea' or w == 'ImageInput' or w == 'DocumentInput' %} full{% endif %}{% if f.errors %} bad-field{% endif %}"><label for="{{ f.id_for_label }}">{{ f.label }}{% if not f.field.required %} <span class="soft">(optional)</span>{% endif %}</label>{{ f }}{% if f.help_text %}<span class="help">{{ f.help_text }}</span>{% endif %}{% endif %}
+{% for e in f.errors %}<span class="err">{{ e }}</span>{% endfor %}{% if w == "CheckboxSelectMultiple" %}</fieldset>{% else %}</div>{% endif %}{% endwith %}{% endfor %}</div>

@@ -1,0 +1,1 @@
+{% if person.photo %}<img class="face {{ size }}" src="{{ person.photo.url }}" alt="">{% else %}<span class="face {{ size }}" aria-hidden="true">{{ person.initials }}</span>{% endif %}
